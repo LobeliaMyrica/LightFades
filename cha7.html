@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#141414">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="css/style.css">
 <title>Chapter 7 ｜ 幕落</title>
 <style>
@@ -32,12 +33,14 @@
     height: 2.17%;
   }
 
-  /* 长弹窗滚动容器 */
+  /* 长弹窗滚动容器：不再自己算高度，改为绝对定位贴满父容器 */
   .popup-scroll {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     max-width: 402px;
-    height: 100vh;              /* 旧浏览器兜底 */
-    height: 100dvh;             /* 动态视口高度，优先使用 */
+    height: 100%;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -46,6 +49,13 @@
   .popup-scroll img {
     width: 100%;
     display: block;
+  }
+
+  /* 只针对本页 letter 弹窗：顶部对齐 + 用动态视口高度 */
+  #popup-letter {
+    height: 100vh;              /* 旧浏览器兜底 */
+    height: 100dvh;             /* 优先使用动态视口高度 */
+    align-items: flex-start;    /* 顶部对齐，不再垂直居中 */
   }
 </style>
 </head>
